@@ -40,7 +40,7 @@ Modern software relies on dozens of microservices and third-party APIs (payment 
 
 ### The Solution (API Pulse):
 **API Pulse** provides automated, continuous health evaluations with:
-1. **Zero-Flap Incident Detection:** Verifies consecutive failures before sounding the alarm.
+1. **Anti-Flap Incident Detection:** Verifies consecutive failures before declaring an incident to significantly reduce false alerts.
 2. **Tail-Latency Telemetry:** Computes median, $P_{95}$, and $P_{99}$ response times over continuous time windows.
 3. **Automated Incident Lifecycle:** Opens incidents, tracks downtime duration to the minute, and sends recovery emails once services restore.
 
@@ -56,7 +56,7 @@ Modern software relies on dozens of microservices and third-party APIs (payment 
 | 🔄 **Automated Recovery Tracking** | Detects service restoration and calculates exact downtime in minutes. | Provides transparent post-incident analytics. |
 | 📧 **Instant Email Alerts** | Dispatches transactional outage and recovery emails via SMTP. | Keeps on-call teams informed without watching dashboards. |
 | ⚡ **On-Demand Manual Probes** | Instant single-click health verification from the UI. | Verify hotfixes immediately after deployment. |
-| 🔒 **Enterprise-Grade Security** | Dual JWT auth (access + refresh), rate limiting, and SSRF defense. | Prevents unauthorized access and malicious network probing. |
+| 🔒 **Multi-Layered Security Defenses** | Dual JWT auth (access + refresh), rate limiting, and SSRF defense. | Hardens endpoints against unauthorized access and malicious network probing. |
 | 🎨 **Dark-Themed Dashboard** | Built with React 18, Tailwind CSS, Framer Motion, and Recharts. | Fast, accessible, and intuitive user experience. |
 
 ---
@@ -102,7 +102,7 @@ Modern software relies on dozens of microservices and third-party APIs (payment 
 ### 1. Smart Anti-Flap Incident State Machine
 Rather than alerting on every single dropped packet, API Pulse requires consecutive failure confirmations before declaring an incident:
 * **Time-To-Detect (TTD)** $=$ `Check Interval` $\times$ `Failure Threshold`
-* Ensures 100% confidence before triggering alert emails.
+* Reduces false positives from transient network blips by requiring sustained failures before dispatching alert notifications.
 
 ### 2. High-Resolution Tail Latency ($P_{50}, P_{95}, P_{99}$)
 Uses NIST/Excel linear interpolation over fixed-width time buckets to calculate accurate latency distributions, ensuring transient spikes and degradation trends are clearly visible.
